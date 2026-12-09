@@ -1,4 +1,5 @@
 import { THREE, GLTFLoader, MeshoptDecoder, RoomEnvironment, gsap as bundledGsap, ScrollTrigger as bundledScrollTrigger } from './vendor/newfit40-deps.js';
+import { attachGlbLoadProgress } from '../shared/glb-load-progress.js';
 
 import { createOrbitalMotion, orbitCameraDistance, orbitHalfHeight } from './newfit40-orbita.js';
 
@@ -702,7 +703,8 @@ export async function mountNewFit40(section, options = {}) {
   let stage, observer, viewport, timeline, frameRequest;
 
   try {
-    const loader = new GLTFLoader();
+    const { manager } = attachGlbLoadProgress(section, THREE, { loadingSelector: '.nf40-loading' });
+    const loader = new GLTFLoader(manager);
     loader.setMeshoptDecoder(MeshoptDecoder);
     stage = createStage(canvas, await loader.loadAsync(options.modelURL ?? assetURL.href));
     let version = 0;

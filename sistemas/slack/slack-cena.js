@@ -2,6 +2,7 @@ import { THREE, GLTFLoader, MeshoptDecoder, gsap as bundledGsap, ScrollTrigger a
 import { percursoSlack } from "./slack-percurso.js";
 import { capitulos, posesRetrato } from "./slack-enquadramentos.js";
 import { prepareSlackLighting } from "./slack-iluminacao.js";
+import { attachGlbLoadProgress } from "../shared/glb-load-progress.js";
 
 const gsap = (typeof window !== "undefined" && window.gsap && window.ScrollTrigger) ? window.gsap : bundledGsap;
 const ScrollTrigger = (typeof window !== "undefined" && window.gsap && window.ScrollTrigger) ? window.ScrollTrigger : bundledScrollTrigger;
@@ -33,7 +34,8 @@ export async function mountSlack(root, {
   let gltf;
   try {
     const selectedModel = mobileAsset && mobileModelURL ? mobileModelURL : modelURL;
-    gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(String(selectedModel));
+    const { manager } = attachGlbLoadProgress(root, THREE, { loadingSelector: "[data-slack-loading]" });
+    gltf = await new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder).loadAsync(String(selectedModel));
   } catch (error) {
     renderer.dispose();
     throw error;

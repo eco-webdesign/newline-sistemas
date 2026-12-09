@@ -1,4 +1,5 @@
 import { THREE, GLTFLoader, MeshoptDecoder, RoomEnvironment, gsap as bundledGsap, ScrollTrigger as bundledScrollTrigger } from './vendor/fit15-deps.js';
+import { attachGlbLoadProgress } from '../shared/glb-load-progress.js';
 
 import { createOrbitalMotion, orbitCameraDistance, orbitHalfHeight } from './fit15-orbita.js';
 
@@ -678,7 +679,8 @@ export async function mountFit15(section, options = {}) {
   let stage, observer, viewport, timeline, frameRequest;
 
   try {
-    const loader = new GLTFLoader();
+    const { manager } = attachGlbLoadProgress(section, THREE, { loadingSelector: '.fit15-loading' });
+    const loader = new GLTFLoader(manager);
     loader.setMeshoptDecoder(MeshoptDecoder);
     stage = createStage(canvas, await loader.loadAsync(options.modelURL ?? assetURL.href));
     let version = 0;

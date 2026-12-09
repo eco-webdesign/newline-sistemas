@@ -1,4 +1,5 @@
 import { THREE, GLTFLoader, MeshoptDecoder, RoomEnvironment, gsap as bundledGsap, ScrollTrigger as bundledScrollTrigger } from './vendor/fit10-deps.js';
+import { attachGlbLoadProgress } from '../shared/glb-load-progress.js';
 import { chapters, pieces } from './fit10-roteiro.js';
 import { makeStory } from './fit10-tempo.js';
 import { createOrbit, orbitDistance, orbitHeight } from './fit10-orbita.js';
@@ -588,7 +589,8 @@ export async function mountFit10(section, options = {}) {
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   const query = new URLSearchParams(window.location.search);
   const still = () => (options.motion ?? query.get('motion') ?? section.dataset.motion) === 'static' || media.matches;
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const { manager } = attachGlbLoadProgress(section, THREE, { loadingSelector: '.fit10-loading' });
+  const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
   section.dataset.fit10State = 'loading';
   let stage, timeline, resizeObserver, intersection, raf, story, visible = true, previous, lastTime;
   let orbitTime = 0;
