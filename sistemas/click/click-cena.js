@@ -3,6 +3,7 @@ import { roteiroClick } from "./click-roteiro.js";
 import { makeClickFinishes, prepareClickLighting } from "./click-iluminacao.js";
 import { prepareMovement, segment } from "./click-movimento.js";
 import { prepareMosaic } from "./click-mosaico.js";
+import { attachGlbLoadProgress } from "../shared/glb-load-progress.js";
 
 const gsap = (typeof window !== "undefined" && window.gsap && window.ScrollTrigger) ? window.gsap : bundledGsap;
 const ScrollTrigger = (typeof window !== "undefined" && window.gsap && window.ScrollTrigger) ? window.ScrollTrigger : bundledScrollTrigger;
@@ -43,7 +44,8 @@ export async function mountClick(root, { modelURL = root.dataset.clickModel } = 
 
   let gltf;
   try {
-    gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(String(modelURL));
+    const { manager } = attachGlbLoadProgress(root, THREE, { loadingSelector: "[data-click-loading]" });
+    gltf = await new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder).loadAsync(String(modelURL));
   } catch (error) {
     renderer.dispose();
     throw error;
