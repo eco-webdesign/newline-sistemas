@@ -12,7 +12,12 @@
   height: calc(100dvh - var(--slack-top, 0px));
   isolation: isolate;
   overflow: hidden;
-  background: #eae3d5;
+  --slack-backdrop-glow: radial-gradient(ellipse 67% 78% at 31% 34%, #eeeae2 6%, #e4e0d8b3 45%, #d3d0c900 100%);
+  --slack-backdrop-base: linear-gradient(134deg, #c8c5bd 8%, #ccc9c1 45%, #afada5 100%);
+  background-color: #c7c4bc;
+  background-image: url("./texturas/fundo-mineral.webp"), var(--slack-backdrop-glow), var(--slack-backdrop-base);
+  background-size: 560px 560px, cover, cover;
+  background-blend-mode: soft-light, normal, normal;
 }
 
 [data-slack-canvas] {

@@ -24,9 +24,10 @@ export async function mountSlack(root, {
   if (!stage || !canvas) throw new Error("O Slack precisa de um palco e um canvas.");
   if (!modelURL) throw new Error("Informe a URL pública do modelo Slack.");
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#494342");
+  scene.background = null;
   const camera = new THREE.PerspectiveCamera(38, 1, .025, 155);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+  renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   const mobileAsset = stage.clientWidth <= 760 || matchMedia("(pointer: coarse) and (max-width: 1024px)").matches;
