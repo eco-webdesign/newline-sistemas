@@ -205,7 +205,7 @@ function createContentController(section) {
   };
 
   function setSpec(chapter, opacity) {
-    /* Fit pattern: Abertura + Encerramento never show ficha (no translucent ghost). */
+    /* Abertura never shows ficha (no translucent ghost). Last step Fontes does. */
     const allow = chapter && chapter !== "inicio" && chapter !== "encerramento";
     for (const [id, el] of specPanels) {
       const on = allow && id === chapter;

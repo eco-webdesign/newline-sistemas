@@ -90,19 +90,6 @@ export const percursoSlack = {
         1.025
       ],
       "fov": 34.3
-    },
-    {
-      "eye": [
-        0.2,
-        -4.7,
-        2.15
-      ],
-      "aim": [
-        0.34,
-        0.05,
-        1.46
-      ],
-      "fov": 35
     }
   ],
   "fixacao": {

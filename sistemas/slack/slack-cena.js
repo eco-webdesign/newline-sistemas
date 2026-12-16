@@ -88,14 +88,11 @@ export async function mountSlack(root, {
     const horizontalFit = Math.max(1, 1.28 / camera.aspect);
     camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov) / 2) * horizontalFit));
     const shift = THREE.MathUtils.lerp(a.shift, b.shift, t);
-    const closingPan = !portrait && current > last - 0.55
-      ? Math.min(1, Math.max(0, (current - (last - 0.55)) / 0.45)) * 0.24
-      : 0;
     if (portrait) camera.setViewOffset(width, height, 0, shift * height, width, height);
-    else if (closingPan > 0.001) camera.setViewOffset(width, height, width * closingPan, 0, width, height);
     else camera.clearViewOffset();
     camera.up.copy(upright);
-    if (portrait && index === last - 1) camera.up.lerp(tabletopUp, t).normalize();
+    /* Tabletop so na saida de Fontes quando ainda existe Encerramento. */
+    if (portrait && capitulos[last] === "encerramento" && index === last - 1) camera.up.lerp(tabletopUp, t).normalize();
     camera.lookAt(aim);
     camera.updateMatrixWorld();
     const distance = Math.abs(current - active);
@@ -109,8 +106,8 @@ export async function mountSlack(root, {
       sceneOpacity = 1;
       stage.style.setProperty("--slack-scene-opacity", "1");
     }
-    /* Fit pattern: Abertura (0) + Encerramento (last) keep scene lit but ficha opacity 0. */
-    const opacity = (active === 0 || active === last)
+    /* Abertura keeps scene lit but ficha opacity 0. Last step is Fontes and shows ficha. */
+    const opacity = active === 0
       ? 0
       : motion.matches ? 1 : 1 - smooth((distance - .16) / .28);
     const group = active === 5 ? "fixacao" : active === 6 ? "fontes" : null;
